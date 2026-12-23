@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جورنال الخديوي | ذاكرة مصر والخبر برؤية أصيلة</title>
+  <meta name="description" content="جورنال الخديوي - صحيفة إلكترونية إخبارية وثقافية وتاريخية تجمع بين فخامة الجرائد المصرية الكلاسيكية وسهولة التصفح الحديث." />
+
+  <!-- Google Fonts: Amiri, Cairo, Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- الشريط العلوي: التاريخ الهجري والميلادي ورقم العدد -->
+  <div class="top-utility-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-dates">
+        <span class="badge-issue">العدد ١٤٨٢ &bull; السنة التاسعة والأربعون</span>
+        <span class="separator">|</span>
+        <span id="hijri-date" class="date-item">جارٍ تحميل التاريخ الهجري...</span>
+        <span class="separator">&bull;</span>
+        <span id="gregorian-date" class="date-item">جارٍ تحميل التاريخ الميلادي...</span>
+      </div>
+      <div class="top-bar-meta">
+        <span class="edition-location">القاهرة المحروسة &bull; الإسكندرية</span>
+        <span class="separator">|</span>
+        <span class="edition-price">نسخة رقمية تراثية</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- الهيدر والبنر الكامل بعرض الصفحة -->
+  <header class="site-header" id="top">
+    <div class="full-banner-wrapper">
+      <img
+        src="assets/images/banner.jpg"
+        alt="بنر جورنال الخديوي - الصحافة التاريخية النادرة"
+        class="full-banner-img"
+      />
+    </div>
+
+    <!-- شريط الشعار والوصف الفرعي الملكي المدمج أسفل البنر -->
+    <div class="masthead-strip">
+      <div class="container masthead-strip-inner">
+        <div class="masthead-emblem" aria-hidden="true">
+          <!-- شعار SVG كلاسيكي بطابع ملكي مصري -->
+          <svg viewBox="0 0 80 80" width="54" height="54" class="khediwy-svg-crest">
+            <circle cx="40" cy="40" r="37" fill="none" stroke="#B89B5E" stroke-width="2" />
+            <circle cx="40" cy="40" r="32" fill="none" stroke="#8B2635" stroke-width="1" stroke-dasharray="3 2" />
+            <!-- تاج ملكي مصري مبسط -->
+            <path d="M24 38 L28 24 L35 31 L40 20 L45 31 L52 24 L56 38 Z" fill="#B89B5E" stroke="#1A1A1A" stroke-width="1.2" />
+            <rect x="23" y="38" width="34" height="5" rx="2" fill="#8B2635" />
+            <!-- هلال وثلاث نجوم -->
+            <path d="M44 49 A7 7 0 1 1 35 49 A5.5 5.5 0 1 0 44 49 Z" fill="#1A1A1A" />
+            <circle cx="40" cy="52" r="1.4" fill="#B89B5E" />
+            <circle cx="35.5" cy="55" r="1.2" fill="#B89B5E" />
+            <circle cx="44.5" cy="55" r="1.2" fill="#B89B5E" />
+          </svg>
+        </div>
+
+        <div class="masthead-titles">
+          <h1 class="site-logo-title">جورنال الخديوي</h1>
+          <p class="site-tagline">ذاكرة مصر والخبر برؤية أصيلة</p>
+        </div>
+
+        <div class="masthead-search">
+          <form id="search-form" class="search-box" role="search">
+            <input
+              type="search"
+              id="search-input"
+              placeholder="ابحث في أخبار ومقالات الجورنال..."
+              aria-label="ابحث في الجورنال"
+            />
+            <button type="submit" aria-label="بحث">بحث</button>
+          </form>
+          <button type="button" class="btn-publisher-trigger" id="open-submit-btn">
+            &#9998; أرسل مشاركتك للمراجعة
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط التنقل الثابت -->
+  <nav class="main-navbar" id="main-navbar" aria-label="التنقل الرئيسي">
+    <div class="container navbar-inner">
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="فتح القائمة" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home-section" class="nav-link active" data-filter="all">الرئيسية</a></li>
+        <li><a href="#articles-section" class="nav-link" data-filter="تاريخ وحكايات">تاريخ وحكايات</a></li>
+        <li><a href="#articles-section" class="nav-link" data-filter="أخبار اليوم">أخبار اليوم / محليات</a></li>
+        <li><a href="#articles-section" class="nav-link" data-filter="ثقافة وفنون">ثقافة وفنون</a></li>
+        <li><a href="#articles-section" class="nav-link" data-filter="اقتصاد ومجتمع">اقتصاد ومجتمع</a></li>
+        <li><a href="#opinions-section" class="nav-link" data-scroll="opinions-section">رأي ومقالات</a></li>
+        <li><a href="#archive-section" class="nav-link" data-scroll="archive-section">أرشيف الجورنال</a></li>
+        <li><a href="#about-contact-section" class="nav-link" data-scroll="about-contact-section">تواصل معنا / من نحن</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- شريط برقيات الجورنال -->
+  <div class="ticker-bar">
+    <div class="container ticker-inner">
+      <span class="ticker-label">برقيات الجورنال</span>
+      <div class="ticker-track-wrap">
+        <div class="ticker-track" id="ticker-track">
+          <span>افتتاح المعرض التراثي للصحافة المصرية بوسط البلد وسط حضور ثقافي واسع</span>
+          <span class="ticker-sep">&diams;</span>
+          <span>دار الكتب والوثائق القومية تطلق مشروع رقمنة أعداد الصحف الملكية النادرة</span>
+          <span class="ticker-sep">&diams;</span>
+          <span>ندوة موسعة حول عمارة القاهرة الخديوية وتاريخ ميدان الأوبرا القديم</span>
+          <span class="ticker-sep">&diams;</span>
+          <span>ارتفاع الإقبال على صالونات القراءة الكلاسيكية في القاهرة والإسكندرية</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container main-layout" id="home-section">
+    <!-- العمود الرئيسي (المانشيت + شبكة المقالات) -->
+    <div class="primary-column">
+      <!-- قسم الخبر الرئيسي (المانشيت) -->
+      <section class="headline-section" aria-labelledby="headline-title">
+        <div class="section-ribbon">
+          <span class="ribbon-tag">مانشيت العدد</span>
+          <span class="ribbon-line"></span>
+        </div>
+
+        <article class="headline-card" id="main-headline-card">
+          <!-- سيتم تعبئته ديناميكياً من js/app.js مع محتوى افتراضي متكامل -->
+        </article>
+      </section>
+
+      <!-- قسم شبكة المقالات حسب الأقسام -->
+      <section class="articles-section" id="articles-section" aria-labelledby="articles-heading">
+        <div class="articles-header">
+          <div class="section-title-group">
+            <h2 id="articles-heading" class="section-heading">مقالات وأخبار الجورنال</h2>
+            <p class="section-subtitle" id="active-filter-label">عرض جميع الأقسام</p>
+          </div>
+
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="تصفية المقالات حسب القسم">
+            <button class="filter-pill active" data-filter="all">الكل</button>
+            <button class="filter-pill" data-filter="تاريخ وحكايات">تاريخ وحكايات</button>
+            <button class="filter-pill" data-filter="أخبار اليوم">أخبار اليوم</button>
+            <button class="filter-pill" data-filter="ثقافة وفنون">ثقافة وفنون</button>
+            <button class="filter-pill" data-filter="اقتصاد ومجتمع">اقتصاد ومجتمع</button>
+          </div>
+        </div>
+
+        <div class="articles-grid" id="articles-grid">
+          <!-- بطاقات المقالات تُحقن عبر JS -->
+        </div>
+
+        <div class="empty-state hidden" id="empty-state">
+          <p>لم نعثر على مقالات مطابقة لبحثك في أرشيف هذا العدد.</p>
+          <button class="btn-classic" id="reset-search-btn">إعادة عرض كل المقالات</button>
+        </div>
+      </section>
+
+      <!-- قسم رأي ومقالات (كُتّاب الجورنال) -->
+      <section class="opinions-section" id="opinions-section" aria-labelledby="opinions-heading">
+        <div class="section-ribbon">
+          <span class="ribbon-tag">رأي ومقالات &bull; كُتّاب الجورنال</span>
+          <span class="ribbon-line"></span>
+        </div>
+        <div class="opinions-grid" id="opinions-grid">
+          <!-- مقالات الرأي تُحقن عبر JS -->
+        </div>
+      </section>
+
+      <!-- قسم أرشيف الجورنال -->
+      <section class="archive-section" id="archive-section" aria-labelledby="archive-heading">
+        <div class="section-ribbon">
+          <span class="ribbon-tag">أرشيف الجورنال &bull; أعداد خالدة</span>
+          <span class="ribbon-line"></span>
+        </div>
+        <p class="archive-intro">
+          مختارات من الأعداد التاريخية النادرة التي وثّقت تحولات القاهرة والإسكندرية منذ مطلع القرن العشرين. اضغط على أي عدد لتصفح تفاصيله.
+        </p>
+        <div class="archive-grid" id="archive-grid">
+          <!-- بطاقات الأرشيف تُحقن عبر JS -->
+        </div>
+      </section>
+
+      <!-- قسم من نحن / تواصل معنا -->
+      <section class="about-contact-section" id="about-contact-section" aria-labelledby="about-heading">
+        <div class="section-ribbon">
+          <span class="ribbon-tag">من نحن &bull; تواصل مع هيئة التحرير</span>
+          <span class="ribbon-line"></span>
+        </div>
+
+        <div class="about-contact-grid">
+          <div class="about-box">
+            <h2 id="about-heading" class="classic-subheading">رسالة جورنال الخديوي</h2>
+            <p>
+              <strong>«جورنال الخديوي»</strong> منصة صحفية وثقافية مستقلة تستلهم وقار الصحافة المصرية العريقة في النصف الأول من القرن العشرين، وتعيد تقديم الخبر والتحليل الثقافي والتاريخي بلغة عربية رصينة وتصميم رقمي معاصر.
+            </p>
+            <p>
+              نؤمن بأن الذاكرة التاريخية هي البوصلة الحقيقية لفهم الحاضر، ولذلك نجمع بين التغطية الثقافية والمحلية الجادة، والغوص في حكايات التراث المصري الأصيل.
+            </p>
+            <ul class="about-details">
+              <li><strong>مقر التحرير:</strong> شارع قصر النيل، وسط البلد، القاهرة</li>
+              <li><strong>البريد التحريري:</strong> editor@khediwy-journal.eg</li>
+              <li><strong>ساعات العمل:</strong> يومياً من التاسعة صباحاً حتى السادسة مساءً</li>
+            </ul>
+          </div>
+
+          <div class="contact-box">
+            <h3 class="classic-subheading">أرسل برقية أو رسالة للتحرير</h3>
+            <form id="contact-form" class="classic-form">
+              <div class="form-row">
+                <label for="contact-name">الاسم الكريم</label>
+                <input type="text" id="contact-name" required placeholder="مثال: أحمد باشا حسنين" />
+              </div>
+              <div class="form-row">
+                <label for="contact-email">البريد الإلكتروني</label>
+                <input type="email" id="contact-email" required placeholder="name@example.com" />
+              </div>
+              <div class="form-row">
+                <label for="contact-message">نص الرسالة أو المقترح</label>
+                <textarea id="contact-message" rows="3" required placeholder="اكتب رسالتك إلى رئيس التحرير..."></textarea>
+              </div>
+              <button type="submit" class="btn-classic btn-full">إرسال البرقية</button>
+              <p class="form-feedback hidden" id="contact-feedback"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- الشريط الجانبي (Sidebar) -->
+    <aside class="sidebar-column" aria-label="الشريط الجانبي">
+      <!-- ودجت الأكثر قراءة -->
+      <div class="sidebar-widget">
+        <h3 class="widget-title">الأكثر قراءة</h3>
+        <ol class="most-read-list" id="most-read-list">
+          <!-- تُحقن عبر JS -->
+        </ol>
+      </div>
+
+      <!-- ودجت صورة من الزمان -->
+      <div class="sidebar-widget photo-past-widget">
+        <h3 class="widget-title">صورة من الزمان</h3>
+        <figure class="vintage-photo-frame">
+          <img
+            src="assets/images/archive-photo.jpg"
+            alt="صورة أرشيفية نادرة من شوارع مصر في عشرينيات القرن الماضي"
+            class="vintage-photo-img"
+            id="vintage-photo-trigger"
+          />
+          <figcaption class="vintage-photo-caption">
+            <strong>القاهرة المحروسة — عام ١٩٢٦</strong>
+            <p>مشهد نادر للحركة التجارية والعربات الكلاسيكية في قلب العاصمة المصرية، حيث تمتزج العمارة التراثية بنبض الحياة اليومية.</p>
+          </figcaption>
+        </figure>
+        <button class="btn-outline-classic btn-full" id="open-photo-modal-btn">معاينة الصورة بالحجم الكامل</button>
+      </div>
+
+      <!-- ودجت النشرة البريدية -->
+      <div class="sidebar-widget newsletter-widget">
+        <h3 class="widget-title">النشرة البريدية</h3>
+        <p class="newsletter-desc">
+          اشترك ليصلك ملخص «جورنال الخديوي» الأسبوعي بأهم المقالات التاريخية والتحقيقات الثقافية.
+        </p>
+        <form id="newsletter-form" class="newsletter-form">
+          <input
+            type="email"
+            id="newsletter-email"
+            required
+            placeholder="أدخل بريدك الإلكتروني..."
+            aria-label="البريد الإلكتروني للاشتراك في النشرة"
+          />
+          <button type="submit" class="btn-classic btn-full">اشترك في الجورنال</button>
+          <p class="form-feedback hidden" id="newsletter-feedback"></p>
+        </form>
+      </div>
+
+      <!-- ودجت حكمة العدد -->
+      <div class="sidebar-widget quote-widget">
+        <h3 class="widget-title">من أقوال الروّاد</h3>
+        <blockquote class="classic-quote">
+          «الصحافة مرآة الأمة وضميرها اليقظ؛ تكتب للحاضر وتصون الذاكرة للأجيال القادمة.»
+          <footer>— من افتتاحية أعداد القاهرة، ١٩٣١</footer>
+        </blockquote>
+      </div>
+    </aside>
+  </main>
+
+  <!-- تذييل الصفحة (Footer) -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <svg viewBox="0 0 80 80" width="44" height="44" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" fill="none" stroke="#B89B5E" stroke-width="2" />
+            <path d="M24 38 L28 24 L35 31 L40 20 L45 31 L52 24 L56 38 Z" fill="#B89B5E" />
+            <rect x="23" y="38" width="34" height="5" rx="2" fill="#8B2635" />
+            <path d="M44 49 A7 7 0 1 1 35 49 A5.5 5.5 0 1 0 44 49 Z" fill="#F7F3E8" />
+          </svg>
+          <div>
+            <h3 class="footer-title">جورنال الخديوي</h3>
+            <p class="footer-tagline">ذاكرة مصر والخبر برؤية أصيلة</p>
+          </div>
+        </div>
+        <p class="footer-about">
+          إصدار صحفي وثقافي يوثق التراث المصري الأصيل ويواكب الشأن الثقافي والمحلي بأسلوب الجرائد المصرية الكلاسيكية.
+        </p>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>أقسام الجورنال</h4>
+        <ul>
+          <li><a href="#home-section" data-filter="all">الرئيسية</a></li>
+          <li><a href="#articles-section" data-filter="تاريخ وحكايات">تاريخ وحكايات</a></li>
+          <li><a href="#articles-section" data-filter="أخبار اليوم">أخبار اليوم / محليات</a></li>
+          <li><a href="#articles-section" data-filter="ثقافة وفنون">ثقافة وفنون</a></li>
+          <li><a href="#articles-section" data-filter="اقتصاد ومجتمع">اقتصاد ومجتمع</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-col">
+        <h4>إصدارات وروابط</h4>
+        <ul>
+          <li><a href="#opinions-section">رأي ومقالات</a></li>
+          <li><a href="#archive-section">أرشيف الجورنال</a></li>
+          <li><a href="#about-contact-section">من نحن</a></li>
+          <li><a href="#about-contact-section">تواصل مع التحرير</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="current-year">٢٠٢٦</span> جورنال الخديوي — جميع الحقوق محفوظة لدار الخديوي للصحافة والتراث.</p>
+        <p class="footer-note">
+          صُمم بطابع الجرائد المصرية الكلاسيكية &bull;
+          <button type="button" class="footer-admin-link" id="footer-admin-trigger">دخول الإدارة</button>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة منبثقة لقراءة المقال كاملاً (Article Modal) -->
+  <div class="modal-overlay hidden" id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
+    <div class="modal-container">
+      <button class="modal-close" id="modal-close-btn" aria-label="إغلاق النافذة">&times;</button>
+
+      <div class="modal-paper-header">
+        <span class="modal-category" id="modal-article-category"></span>
+        <span class="modal-date" id="modal-article-date"></span>
+      </div>
+
+      <h2 class="modal-title" id="modal-article-title"></h2>
+
+      <div class="modal-meta-bar">
+        <span id="modal-article-author"></span>
+        <span class="separator">&bull;</span>
+        <span id="modal-article-readtime"></span>
+        <div class="modal-font-controls" aria-label="التحكم في حجم الخط">
+          <button type="button" id="font-decrease" title="تصغير الخط">أ-</button>
+          <button type="button" id="font-increase" title="تكبير الخط">أ+</button>
+        </div>
+      </div>
+
+      <div class="modal-image-wrap" id="modal-image-wrap">
+        <img src="" alt="" id="modal-article-image" />
+      </div>
+
+      <div class="modal-video-wrap hidden" id="modal-video-wrap"></div>
+
+      <div class="modal-body" id="modal-article-body">
+        <!-- نص المقال الكامل -->
+      </div>
+
+      <div class="modal-footer-actions">
+        <button type="button" class="btn-outline-classic" id="modal-print-btn">طباعة المقال</button>
+        <button type="button" class="btn-classic" id="modal-done-btn">العودة إلى الجورنال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة التحقق من كلمة سر الإدارة -->
+  <div class="modal-overlay hidden" id="admin-auth-modal" role="dialog" aria-modal="true" aria-labelledby="admin-auth-title">
+    <div class="modal-container admin-auth-container">
+      <button class="modal-close" id="admin-auth-close-btn" aria-label="إغلاق">&times;</button>
+      <div class="modal-paper-header">
+        <span class="modal-category">منطقة خاصة</span>
+        <span class="modal-date">هيئة تحرير جورنال الخديوي</span>
+      </div>
+      <h2 class="modal-title" id="admin-auth-title">تسجيل دخول غرفة التحرير</h2>
+      <p class="manager-note">هذه اللوحة مخصصة لمدير الجورنال فقط لإضافة المنشورات أو تصدير نسخة احتياطية.</p>
+      <form id="admin-auth-form" class="classic-form">
+        <div class="form-row">
+          <label for="admin-password-input">كلمة سر الإدارة</label>
+          <input type="password" id="admin-password-input" required placeholder="أدخل كلمة السر..." autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn-classic btn-full">دخول غرفة التحرير</button>
+        <p class="form-error hidden" id="admin-auth-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة مشاركات القراء: أرسل مقالك للنشر (تخضع للمراجعة) -->
+  <div class="modal-overlay hidden" id="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submit-modal-title">
+    <div class="modal-container publisher-modal-container">
+      <button class="modal-close" id="submit-close-btn" aria-label="إغلاق نافذة الإرسال">&times;</button>
+
+      <div class="modal-paper-header">
+        <span class="modal-category">مشاركات القراء</span>
+        <span class="modal-date">تخضع لمراجعة هيئة التحرير قبل النشر</span>
+      </div>
+
+      <h2 class="modal-title" id="submit-modal-title">أرسل مقالك للنشر في جورنال الخديوي</h2>
+
+      <form id="submit-article-form" class="classic-form publisher-form">
+        <div class="publisher-row-two">
+          <div class="form-row">
+            <label for="post-title">عنوان المقال / المشاركة *</label>
+            <input type="text" id="post-title" required placeholder="أدخل عنواناً صحفياً واضحاً..." />
+          </div>
+          <div class="form-row">
+            <label for="post-category">القسم *</label>
+            <select id="post-category" required>
+              <option value="تاريخ وحكايات">تاريخ وحكايات</option>
+              <option value="أخبار اليوم">أخبار اليوم</option>
+              <option value="ثقافة وفنون">ثقافة وفنون</option>
+              <option value="اقتصاد ومجتمع">اقتصاد ومجتمع</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="post-author">اسم الكاتب (اختياري)</label>
+          <input type="text" id="post-author" placeholder="مثال: بقلم: اسمك الكريم" />
+        </div>
+
+        <div class="form-row">
+          <label for="post-content">نص المقال أو السكريبت *</label>
+          <textarea id="post-content" rows="5" required placeholder="اكتب مقالك كاملاً هنا..."></textarea>
+        </div>
+
+        <div class="publisher-row-two">
+          <div class="form-row">
+            <label for="post-video-url">رابط فيديو مرفق (YouTube / Vimeo / MP4)</label>
+            <input type="url" id="post-video-url" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+          <div class="form-row">
+            <label for="post-video-file">أو رفع ملف فيديو</label>
+            <input type="file" id="post-video-file" accept="video/mp4,video/webm,video/ogg" />
+            <small class="field-hint">يُحفظ الفيديو الصغير تلقائياً (أقل من ٣ ميجابايت) للمراجعة.</small>
+          </div>
+        </div>
+
+        <div class="publisher-actions">
+          <button type="submit" class="btn-classic">إرسال للمراجعة</button>
+        </div>
+        <p class="form-feedback hidden" id="submit-feedback"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- لوحة المراجعة والإدارة (محمية بكلمة سر الأدمن فقط) -->
+  <div class="modal-overlay hidden" id="admin-dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="admin-dashboard-title">
+    <div class="modal-container publisher-modal-container">
+      <button class="modal-close" id="admin-dashboard-close-btn" aria-label="إغلاق لوحة الإدارة">&times;</button>
+
+      <div class="modal-paper-header">
+        <span class="modal-category">لوحة المراجعة والإدارة</span>
+        <span class="modal-date">صلاحية رئيس التحرير فقط</span>
+      </div>
+
+      <h2 class="modal-title" id="admin-dashboard-title">إدارة ومراجعة مشاركات القراء</h2>
+
+      <!-- نموذج تعديل مقال قيد المراجعة (يظهر عند الضغط على تعديل) -->
+      <div class="admin-edit-panel hidden" id="admin-edit-panel">
+        <h3 class="classic-subheading">تعديل المشاركة قبل الاعتماد</h3>
+        <form id="admin-edit-form" class="classic-form">
+          <input type="hidden" id="edit-post-id" />
+          <div class="publisher-row-two">
+            <div class="form-row">
+              <label for="edit-post-title">العنوان</label>
+              <input type="text" id="edit-post-title" required />
+            </div>
+            <div class="form-row">
+              <label for="edit-post-category">القسم</label>
+              <select id="edit-post-category" required>
+                <option value="تاريخ وحكايات">تاريخ وحكايات</option>
+                <option value="أخبار اليوم">أخبار اليوم</option>
+                <option value="ثقافة وفنون">ثقافة وفنون</option>
+                <option value="اقتصاد ومجتمع">اقتصاد ومجتمع</option>
+              </select>
+            </div>
+          </div>
+          <div class="publisher-row-two">
+            <div class="form-row">
+              <label for="edit-post-author">الكاتب</label>
+              <input type="text" id="edit-post-author" />
+            </div>
+            <div class="form-row">
+              <label for="edit-post-video">رابط الفيديو</label>
+              <input type="url" id="edit-post-video" placeholder="https://..." />
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="edit-post-content">نص المقال</label>
+            <textarea id="edit-post-content" rows="4" required></textarea>
+          </div>
+          <div class="publisher-actions">
+            <button type="submit" class="btn-classic">حفظ التعديلات</button>
+            <button type="button" class="btn-outline-classic" id="cancel-edit-btn">إلغاء التعديل</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- قائمة المقالات قيد المراجعة -->
+      <div class="moderation-section">
+        <h3 class="classic-subheading">مقالات قيد المراجعة (<span id="pending-posts-count">٠</span>)</h3>
+        <ul class="moderation-list" id="pending-posts-list"></ul>
+      </div>
+
+      <!-- قائمة المقالات المعتمدة والمنشورة -->
+      <div class="moderation-section">
+        <h3 class="classic-subheading">المقالات المعتمدة والمنشورة محلياً (<span id="approved-posts-count">٠</span>)</h3>
+        <ul class="moderation-list" id="approved-posts-list"></ul>
+      </div>
+
+      <!-- تصدير المقالات المعتمدة إلى js/data.js -->
+      <div class="custom-posts-manager">
+        <p class="manager-note">
+          يتم تصدير المقالات المعتمدة فقط (مع مقالات بلوجر/الاحتياطي) ولا تُضمّن المقالات التي ما زالت قيد المراجعة.
+        </p>
+        <div class="publisher-actions">
+          <button type="button" class="btn-classic" id="export-data-btn">تصدير المقالات المعتمدة إلى js/data.js</button>
+        </div>
+        <p class="form-feedback hidden" id="admin-feedback"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- زر العودة للأعلى -->
+  <button class="back-to-top hidden" id="back-to-top" aria-label="العودة إلى الأعلى">&uarr;</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
